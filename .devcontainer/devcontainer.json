@@ -1,0 +1,23 @@
+{
+  "name": "The Mechanics of Proof (Lean 4)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "remoteUser": "vscode",
+  // Mathlib's precompiled files need room to unpack, and Lean uses a lot of
+  // memory when a file imports Mathlib.
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "remoteEnv": {
+    "PATH": "/home/vscode/.elan/bin:${containerEnv:PATH}:${containerWorkspaceFolder}/scripts"
+  },
+  // Installs elan, then the Lean version named in lean-toolchain, the
+  // precompiled Mathlib files, and the book's Library.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["leanprover.lean4"]
+    }
+  }
+}
