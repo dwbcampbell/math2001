@@ -13,3 +13,14 @@ You can run the code on the web using GitHub Codespaces, by clicking this link:
 The same setup, in the `.devcontainer` folder, also works with other services that support Dev Containers, such as Ona (formerly Gitpod), and with VS Code's Dev Containers extension on your own computer.
 
 You can also [install Lean](https://leanprover-community.github.io/get_started.html) to your own computer, then clone this repository to your computer by typing `git clone https://github.com/dwbcampbell/math2001.git` at the command line.  This will let you run the code on your computer.
+
+**Note for macOS.** This project uses Lean 4.3.0, from 2023, whose bundled linker makes programs that recent versions of macOS refuse to run: the setup fails with a `dyld` error mentioning `SG_READ_ONLY`.  To avoid this, have Lean use Apple's compiler instead by setting `LEAN_CC=/usr/bin/clang` for the setup commands, run in the repository folder:
+
+```bash
+export LEAN_CC=/usr/bin/clang
+lake exe cache get
+lake build Library
+lake build AutograderLib
+```
+
+You only need this when something is built: the first setup, and again if you delete the `.lake` folder or an update makes Lake rebuild.  Opening and editing the book's files in VS Code needs no special setting.
