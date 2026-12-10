@@ -22,8 +22,8 @@ RUN { echo && echo "PS1='\[\033[01;32m\]\u\[\033[00m\] \[\033[01;34m\]\w\[\033[0
 # install elan
 RUN curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
 
-# install whichever toolchain mathlib is currently using
-RUN . ~/.profile && elan toolchain install $(curl https://raw.githubusercontent.com/hrmacbeth/math2001/main/lean-toolchain)
+# No toolchain is installed here: elan installs the one named in this
+# repository's lean-toolchain file the first time `lake` runs in the workspace.
 
 ENV PATH="/home/gitpod/.local/bin:/home/gitpod/.elan/bin:${PATH}"
 
